@@ -31,6 +31,7 @@ function detectPlatform(feedUrl: string): string {
 }
 
 export async function fetchRSSPosts(feedUrl: string, limit = 12): Promise<RSSPost[]> {
+  if (!feedUrl) return [];
   try {
     const parser = new Parser({ timeout: 5000 });
     const feed = await parser.parseURL(feedUrl);

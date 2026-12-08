@@ -1,36 +1,44 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Source_Serif_4 } from "next/font/google";
+import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const display = Playfair_Display({
+const display = Newsreader({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const body = Source_Serif_4({
-  variable: "--font-body",
+const sans = IBM_Plex_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Rhys Earl",
+    default: "Rhys Earl · Infectious disease modelling",
     template: "%s | Rhys Earl",
   },
   description:
-    "Researcher, writer, and thinker. Personal academic website of Rhys Earl.",
+    "Rhys Earl is a Research Fellow at the National University of Singapore, modelling antibody decay, dengue and influenza.",
   openGraph: {
     title: "Rhys Earl",
-    description: "Researcher, writer, and thinker.",
+    description:
+      "Research Fellow at the National University of Singapore, modelling antibody decay, dengue and influenza.",
     type: "website",
-    locale: "en_AU",
+    locale: "en_GB",
   },
 };
 
@@ -43,12 +51,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${display.variable} ${body.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <body>
         <Providers>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
           <Navbar />
-          <main style={{ flex: 1 }}>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
         </Providers>
       </body>

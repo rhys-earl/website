@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
-  { href: "/experience", label: "Experience" },
   { href: "/research", label: "Research" },
-  { href: "/blog", label: "Blog" },
+  { href: "/experience", label: "Experience" },
+  { href: "/blog", label: "Writing" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -16,55 +16,31 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        backgroundColor: "var(--bg)",
-        borderBottom: "1px solid var(--border)",
-        backdropFilter: "blur(8px)",
-      }}
-    >
-      <nav
-        style={{
-          maxWidth: 1100,
-          margin: "0 auto",
-          padding: "0 1.5rem",
-          height: 64,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <Link
-          href="/"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "1.2rem",
-            fontWeight: 600,
-            color: "var(--text-primary)",
-            letterSpacing: "-0.01em",
-          }}
-        >
+    <header className="site-header">
+      <nav className="wrap nav" aria-label="Main">
+        <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
           Rhys Earl
         </Link>
 
-        {/* Desktop nav */}
-        <div style={{ display: "flex", alignItems: "center", gap: "2rem" }} className="hidden-mobile">
+        <div className="nav-links">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              style={{
-                fontSize: "0.9rem",
-                fontWeight: 400,
-                color: pathname === link.href ? "var(--accent)" : "var(--text-muted)",
-                borderBottom: pathname === link.href ? "1.5px solid var(--accent)" : "1.5px solid transparent",
-                paddingBottom: "2px",
-                transition: "color 0.2s, border-color 0.2s",
-              }}
+              className="nav-link"
+              aria-current={pathname === link.href ? "page" : undefined}
             >
               {link.label}
             </Link>
@@ -72,71 +48,47 @@ export default function Navbar() {
           <ThemeToggle />
         </div>
 
-        {/* Mobile: theme toggle + hamburger */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }} className="show-mobile">
+        <div className="nav-mobile">
           <ThemeToggle />
           <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: "var(--text-primary)",
-              padding: "4px",
-            }}
+            type="button"
+            className="icon-btn"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
             {menuOpen ? (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             ) : (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
               </svg>
             )}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
       {menuOpen && (
-        <div
-          style={{
-            backgroundColor: "var(--surface)",
-            borderTop: "1px solid var(--border)",
-            padding: "1rem 1.5rem",
-            display: "flex",
-            flexDirection: "column",
-            gap: "1rem",
-          }}
-          className="show-mobile"
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              style={{
-                fontSize: "1rem",
-                color: pathname === link.href ? "var(--accent)" : "var(--text-primary)",
-                fontWeight: pathname === link.href ? 600 : 400,
-              }}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div id="mobile-menu" className="mobile-menu">
+          <div className="wrap">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={pathname === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       )}
-
-      <style>{`
-        .hidden-mobile { display: flex !important; }
-        .show-mobile { display: none !important; }
-        @media (max-width: 640px) {
-          .hidden-mobile { display: none !important; }
-          .show-mobile { display: flex !important; }
-        }
-      `}</style>
     </header>
   );
 }
