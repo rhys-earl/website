@@ -12,6 +12,7 @@
   --accent-ink: #ffffff;
   --accent-soft: #dce8e2;
   --chart-band: rgba(29, 90, 76, 0.14);
+  --infected: #d4502a;
 
   --radius: 10px;
   --radius-sm: 6px;
@@ -30,6 +31,7 @@
   --accent-ink: #0f1110;
   --accent-soft: #1c2b26;
   --chart-band: rgba(124, 196, 173, 0.16);
+  --infected: #ff7a50;
   color-scheme: dark;
 }
 
@@ -436,18 +438,66 @@ a.card:hover {
 
 .hero-figure {
   aspect-ratio: 4 / 5;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  display: flex;
+}
+
+/* Live outbreak simulation */
+.sim {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 1rem;
 }
-.hero-figure svg {
+.sim-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+.sim-key::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  vertical-align: 1px;
+}
+.sim-key.sus::before {
+  background: var(--muted);
+  opacity: 0.5;
+}
+.sim-key.inf::before {
+  background: var(--infected);
+}
+.sim-key.rec::before {
+  background: var(--accent);
+}
+.sim-count {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  min-width: 3ch;
+}
+.sim-canvas {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--line);
 }
-.figure-meta {
+.sim-chart {
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+.sim-foot {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 @media (max-width: 900px) {
@@ -455,7 +505,8 @@ a.card:hover {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-figure {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: auto;
+    height: min(560px, 80svh);
   }
 }
 
@@ -472,27 +523,6 @@ a.card:hover {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* Chart drawing */
-.draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.8s var(--ease) 0.4s forwards;
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.fade-late {
-  opacity: 0;
-  animation: fade 1s ease 1.4s forwards;
-}
-@keyframes fade {
-  to {
-    opacity: 1;
   }
 }
 

@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import PublicationCard from "@/components/PublicationCard";
 import BlogPostCard from "@/components/BlogPostCard";
-import { ForecastFigure, AreaFigure } from "@/components/Figures";
+import { AreaFigure } from "@/components/Figures";
+import OutbreakSim from "@/components/OutbreakSim";
 import { fetchRSSPosts } from "@/lib/fetchRSS";
 import { emails, profile, publications, researchAreas, rssUrl } from "@/lib/content";
 
@@ -46,13 +47,7 @@ export default async function Home() {
           </div>
 
           <div className="card hero-figure enter">
-            <div className="figure-meta mono" style={i(2)}>
-              <span>Observed</span>
-              <span>Forecast</span>
-            </div>
-            <div style={i(3)}>
-              <ForecastFigure />
-            </div>
+            <OutbreakSim />
           </div>
         </div>
       </section>

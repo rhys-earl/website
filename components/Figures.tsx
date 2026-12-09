@@ -8,65 +8,6 @@ const path = (pts: Pt[]) =>
 // Deterministic jitter so server and client render the same thing.
 const jitter = (i: number) => Math.sin(i * 12.9898) * 0.5 + Math.sin(i * 4.1414) * 0.5;
 
-/* ───────── Hero: two epidemic waves, then a forecast fan ───────── */
-
-export function ForecastFigure() {
-  const W = 400;
-  const top = 40;
-  const bottom = 380;
-  const left = 10;
-  const right = 390;
-  const now = 0.66;
-
-  const f = (t: number) =>
-    0.06 + 0.5 * Math.exp(-(((t - 0.28) / 0.09) ** 2)) + 0.82 * Math.exp(-(((t - 0.84) / 0.1) ** 2));
-  const X = (t: number) => left + t * (right - left);
-  const Y = (v: number) => bottom - v * (bottom - top);
-
-  const steps = 120;
-  const fitted: Pt[] = [];
-  const median: Pt[] = [];
-  const upper: Pt[] = [];
-  const lower: Pt[] = [];
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    if (t <= now) fitted.push([X(t), Y(f(t))]);
-    if (t >= now) {
-      const spread = 0.02 + 0.55 * (t - now);
-      median.push([X(t), Y(f(t))]);
-      upper.push([X(t), Y(Math.min(f(t) + spread, 1.02))]);
-      lower.push([X(t), Y(Math.max(f(t) - spread * 0.7, 0))]);
-    }
-  }
-  const band = `${path(upper)} ${path([...lower].reverse()).replace("M", "L")} Z`;
-
-  const dots: Pt[] = [];
-  for (let i = 0; i <= 44; i++) {
-    const t = (i / 44) * now;
-    dots.push([X(t), Y(Math.max(0.01, f(t) + jitter(i) * 0.05))]);
-  }
-
-  return (
-    <svg viewBox={`0 0 ${W} 400`} role="img" aria-label="An epidemic curve with two waves of cases, followed by a forecast with a widening uncertainty band">
-      {[0.25, 0.5, 0.75].map((g) => (
-        <line key={g} x1={left} x2={right} y1={Y(g)} y2={Y(g)} stroke="var(--line)" strokeWidth="1" />
-      ))}
-      <line x1={left} x2={right} y1={bottom} y2={bottom} stroke="var(--muted)" strokeWidth="1" />
-
-      <path d={band} fill="var(--chart-band)" className="fade-late" />
-      <path d={path(median)} fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="5 5" className="fade-late" />
-
-      {dots.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="2.6" fill="var(--muted)" opacity="0.55" />
-      ))}
-      <path d={path(fitted)} pathLength={1} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" className="draw" />
-
-      <line x1={X(now)} x2={X(now)} y1={top - 20} y2={bottom} stroke="var(--ink)" strokeWidth="1" strokeDasharray="2 4" />
-      <circle cx={X(now)} cy={Y(f(now))} r="5" fill="var(--bg)" stroke="var(--accent)" strokeWidth="2" />
-    </svg>
-  );
-}
-
 /* ───────── Antibody decay: individual trajectories and a mean ───────── */
 
 function AntibodyFigure() {
