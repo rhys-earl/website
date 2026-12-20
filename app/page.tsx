@@ -7,8 +7,9 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 export default function Home() {
   return (
-    <div className="col home">
-      <div className="home-grid">
+    <div className="home">
+      <ParticlePhoto src="/home-photo.jpg" alt="A bare tree in a green field at dawn, with cows standing beneath it." />
+      <div className="home-card">
         <div className="intro enter">
           <p style={i(0)}>
             I&apos;m Rhys, an <span className="highlight">infectious disease modeller</span> based in{" "}
@@ -34,8 +35,6 @@ export default function Home() {
             .
           </p>
         </div>
-
-        <ParticlePhoto src="/home-photo.jpg" alt="A bare tree in a green field at dawn, with cows standing beneath it." />
       </div>
     </div>
   );

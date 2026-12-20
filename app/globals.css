@@ -287,31 +287,44 @@ a {
   margin-top: 1.25rem;
 }
 
+/* The text sits on a frosted panel, low on the left, so the tree stays in view */
 .home {
-  padding-top: clamp(3rem, 8vw, 5rem);
-  padding-bottom: clamp(4rem, 10vw, 6rem);
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 1.5rem;
+  /* fills one screen with the nav above and the footer below */
+  min-height: calc(100svh - 10rem);
+  display: flex;
+  align-items: flex-end;
 }
 
-.home-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 2.5rem;
-  align-items: center;
+.home-card {
+  max-width: 34rem;
+  padding: clamp(1.4rem, 4vw, 2.1rem);
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: color-mix(in srgb, var(--raised) 84%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: var(--shadow);
+  animation: rise 0.8s var(--ease) 0.2s both;
 }
-.home-grid .intro {
-  font-size: 1.3rem;
+.home-card .intro {
+  font-size: clamp(1.15rem, 2.4vw, 1.3rem);
 }
 
-/* Particle photo */
-.photo {
-  position: relative;
-  aspect-ratio: 851 / 1847;
-  border-radius: 20px;
-  overflow: hidden;
+/* Full-screen particle photo behind everything on the home page.
+   100lvh, so it doesn't resize as a phone's address bar shows and hides. */
+.home-bg {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -1;
   background: #0c0e0d;
-  touch-action: pan-y;
-  cursor: crosshair;
-  animation: rise 0.9s var(--ease) 0.15s both;
+  animation: fade 1s ease both;
 }
 .photo-canvas {
   position: absolute;
@@ -320,18 +333,26 @@ a {
   height: 100%;
   display: block;
   object-fit: cover;
+  object-position: 55% 33%;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }
 
-@media (max-width: 720px) {
-  .home-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .home-grid .intro {
-    font-size: clamp(1.25rem, 5vw, 1.4rem);
-  }
-  .photo {
-    aspect-ratio: 3 / 4;
-  }
+/* Footer on the home page: a frosted strip to match the nav */
+body:has(.home-bg) .footer-inner {
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  border-radius: 999px;
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  background: color-mix(in srgb, var(--raised) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+body:has(.home-bg) .site-footer {
+  max-width: 1160px;
+  padding-bottom: 1.25rem;
 }
 
 /* ───────── Experience ───────── */

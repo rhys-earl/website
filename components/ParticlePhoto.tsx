@@ -1,18 +1,25 @@
 "use client";
 
-// The home page photo, drawn as thousands of coloured dots.
-// Dots drift into place on load, scatter away from the pointer and spring back.
+// The home page background: the photo drawn full screen as coloured dots.
+// Dots drift into place on load, ease away from the pointer and spring back.
 // Runs only in the visitor's browser and stops animating when everything is at rest.
 
 import { useEffect, useRef } from "react";
 
 const CFG = {
-  gap: 4, // css px between dot centres
-  dot: 3, // css px dot size
-  radius: 70, // pointer influence radius, css px
-  push: 2.2, // pointer push strength
-  spring: 0.055, // pull back towards home
+  gap: 7, // css px between dot centres
+  dot: 6, // css px dot size
+  radius: 60, // pointer influence radius, css px
+  push: 0.9, // pointer push strength
+  spring: 0.06, // pull back towards home
   damping: 0.84, // velocity kept each step
+  // Which part of the photo to keep in view when it's cropped to the screen:
+  // the point (focusX, focusY) of the photo is placed at (screenX, screenY).
+  focusX: 0.55,
+  focusY: 0.33,
+  screenX: 0.6,
+  screenY: 0.36,
+  maxPixels: 4_000_000, // cap on canvas size, keeps big retina screens smooth
 };
 
 type Props = { src: string; alt: string };
@@ -52,10 +59,11 @@ export default function ParticlePhoto({ src, alt }: Props) {
     img.src = src;
 
     function build(scatter: boolean) {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = canvas.clientWidth;
       H = canvas.clientHeight;
       if (!W || !H || !img.complete || !img.naturalWidth) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(CFG.maxPixels / (W * H)));
+      dpr = Math.max(1, dpr);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
 
@@ -66,14 +74,18 @@ export default function ParticlePhoto({ src, alt }: Props) {
       sample.width = cols;
       sample.height = rows;
       const sctx = sample.getContext("2d", { willReadFrequently: true })!;
-      // cover-fit the photo into the canvas box
-      const ir = img.naturalWidth / img.naturalHeight;
+      // cover-fit the photo into the canvas box, keeping the focus point in view
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
       const br = cols / rows;
-      let sw = img.naturalWidth;
-      let sh = img.naturalHeight;
-      if (ir > br) sw = sh * br;
+      let sw = iw;
+      let sh = ih;
+      if (iw / ih > br) sw = sh * br;
       else sh = sw / br;
-      sctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, cols, rows);
+      const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max);
+      const sx = clamp(CFG.focusX * iw - CFG.screenX * sw, iw - sw);
+      const sy = clamp(CFG.focusY * ih - CFG.screenY * sh, ih - sh);
+      sctx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
       const data = sctx.getImageData(0, 0, cols, rows).data;
 
       n = cols * rows;
@@ -95,8 +107,8 @@ export default function ParticlePhoto({ src, alt }: Props) {
           col[k] = (255 << 24) | (data[d + 2] << 16) | (data[d + 1] << 8) | data[d];
           if (scatter) {
             // start loosely scattered, mostly below, then drift into place
-            px[k] = hx[k] + (Math.random() - 0.5) * W * 0.6;
-            py[k] = hy[k] + (Math.random() - 0.2) * H * 0.5;
+            px[k] = hx[k] + (Math.random() - 0.5) * W * 0.3;
+            py[k] = hy[k] + (Math.random() - 0.2) * H * 0.3;
           } else {
             px[k] = hx[k];
             py[k] = hy[k];
@@ -213,7 +225,6 @@ export default function ParticlePhoto({ src, alt }: Props) {
     ro.observe(canvas);
     window.addEventListener("pointermove", setPointer, { passive: true });
     canvas.addEventListener("pointerdown", onDown);
-    canvas.addEventListener("pointerleave", clearPointer);
     canvas.addEventListener("pointercancel", clearPointer);
     document.addEventListener("mouseleave", clearPointer);
 
@@ -223,14 +234,13 @@ export default function ParticlePhoto({ src, alt }: Props) {
       ro.disconnect();
       window.removeEventListener("pointermove", setPointer);
       canvas.removeEventListener("pointerdown", onDown);
-      canvas.removeEventListener("pointerleave", clearPointer);
       canvas.removeEventListener("pointercancel", clearPointer);
       document.removeEventListener("mouseleave", clearPointer);
     };
   }, [src]);
 
   return (
-    <div className="photo">
+    <div className="home-bg">
       <canvas ref={canvasRef} className="photo-canvas" role="img" aria-label={alt} />
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
