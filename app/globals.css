@@ -621,12 +621,21 @@ html[data-navigated] .home-bg {
   animation: none;
 }
 
+/* Reduced motion (including Windows with "Animation effects" off): keep a
+   soft crossfade between pages, but no sliding or rising. */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
+  ::view-transition-group(*) {
+    animation: none;
+  }
+  ::view-transition-old(.page-fade),
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation: 150ms ease-in both vt-fade reverse;
+  }
+  ::view-transition-new(.page-fade),
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    animation: 280ms ease-out 140ms both vt-fade;
   }
 }
 
