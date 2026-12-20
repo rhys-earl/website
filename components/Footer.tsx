@@ -1,25 +1,22 @@
-import { links, profile } from "@/lib/content";
+import { emails, profile } from "@/lib/content";
+import { BrandIcon, profiles } from "./Icons";
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-inner">
+    <footer className="site-footer col">
+      <div className="footer-inner">
         <p className="mono">
-          © {new Date().getFullYear()} {profile.name} · {profile.location}
+          © {new Date().getFullYear()} {profile.name} ·{" "}
+          <a className="tlink" href={`mailto:${emails[0]}`}>
+            Email
+          </a>
         </p>
-        <div className="footer-links">
-          <a className="link" href={links.scholar} target="_blank" rel="noopener noreferrer">
-            Google Scholar
-          </a>
-          <a className="link" href={links.orcid} target="_blank" rel="noopener noreferrer">
-            ORCID
-          </a>
-          <a className="link" href={links.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <a className="link" href={links.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
+        <div className="socials">
+          {profiles.map((p) => (
+            <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label={p.label}>
+              <BrandIcon path={p.path} color={p.color} />
+            </a>
+          ))}
         </div>
       </div>
     </footer>

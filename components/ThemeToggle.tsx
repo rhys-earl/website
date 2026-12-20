@@ -11,7 +11,7 @@ export default function ThemeToggle() {
   const mounted = useSyncExternalStore(noop, () => true, () => false);
 
   if (!mounted) {
-    return <span style={{ width: 44, height: 44, display: "inline-block" }} aria-hidden="true" />;
+    return <span style={{ width: 40, height: 40, display: "inline-block" }} aria-hidden="true" />;
   }
 
   const isDark = resolvedTheme === "dark";

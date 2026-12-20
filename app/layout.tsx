@@ -7,15 +7,6 @@ import Footer from "@/components/Footer";
 
 // Fonts are stored in app/fonts (SIL Open Font License) so builds never
 // depend on downloading them from Google.
-const display = localFont({
-  variable: "--font-display",
-  display: "swap",
-  src: [
-    { path: "./fonts/newsreader-latin-opsz-normal.woff2", weight: "200 800", style: "normal" },
-    { path: "./fonts/newsreader-latin-opsz-italic.woff2", weight: "200 800", style: "italic" },
-  ],
-});
-
 const sans = localFont({
   variable: "--font-sans",
   display: "swap",
@@ -57,11 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
       <body>
         <Providers>
           <a href="#main" className="skip-link">
