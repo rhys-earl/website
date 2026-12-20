@@ -14,7 +14,7 @@
   --link: #1d5a4c;
   --shadow: 0 1px 2px rgba(22, 22, 20, 0.05), 0 8px 24px rgba(22, 22, 20, 0.06);
 
-  --col: 640px;
+  --col: 720px;
   --radius: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
@@ -288,8 +288,50 @@ a {
 }
 
 .home {
-  padding-top: clamp(4rem, 12vw, 8rem);
+  padding-top: clamp(3rem, 8vw, 5rem);
   padding-bottom: clamp(4rem, 10vw, 6rem);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 2.5rem;
+  align-items: center;
+}
+.home-grid .intro {
+  font-size: 1.3rem;
+}
+
+/* Particle photo */
+.photo {
+  position: relative;
+  aspect-ratio: 851 / 1847;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0c0e0d;
+  touch-action: pan-y;
+  cursor: crosshair;
+  animation: rise 0.9s var(--ease) 0.15s both;
+}
+.photo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 720px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-grid .intro {
+    font-size: clamp(1.25rem, 5vw, 1.4rem);
+  }
+  .photo {
+    aspect-ratio: 3 / 4;
+  }
 }
 
 /* ───────── Experience ───────── */
