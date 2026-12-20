@@ -519,6 +519,117 @@ a.item:hover .arrow {
   gap: 0.25rem;
 }
 
+/* ───────── Page transitions ─────────
+   The menu bar stays still, the home photo fades, and the page content
+   slides (menu links) or fades and rises (other links). */
+
+.nav-wrap {
+  view-transition-name: site-nav;
+}
+.home-bg {
+  view-transition-name: home-bg;
+}
+
+/* Stacking during a transition: page background, photo, content, menu bar */
+::view-transition-group(root) {
+  z-index: 0;
+}
+::view-transition-group(home-bg) {
+  z-index: 1;
+}
+::view-transition-group(.page-fade),
+::view-transition-group(.nav-forward),
+::view-transition-group(.nav-back) {
+  z-index: 2;
+}
+::view-transition-group(site-nav) {
+  z-index: 3;
+  animation: none;
+}
+::view-transition-old(site-nav) {
+  display: none;
+}
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(home-bg),
+::view-transition-new(home-bg) {
+  animation-duration: 420ms;
+  animation-timing-function: ease;
+}
+
+/* Other links: old content fades out quickly, new content fades and rises */
+::view-transition-old(.page-fade) {
+  animation: 140ms ease-in both vt-fade reverse;
+}
+::view-transition-new(.page-fade) {
+  --rise: 10px;
+  animation:
+    260ms ease-out 110ms both vt-fade,
+    380ms var(--ease) both vt-rise;
+}
+
+/* Menu links: content slides the way you moved along the menu */
+::view-transition-old(.nav-forward) {
+  --slide: -40px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms var(--ease) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide: 40px;
+  animation:
+    260ms ease-out 120ms both vt-fade,
+    420ms var(--ease) both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide: 40px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms var(--ease) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide: -40px;
+  animation:
+    260ms ease-out 120ms both vt-fade,
+    420ms var(--ease) both vt-slide;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    translate: 0 var(--rise);
+  }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--slide) 0;
+  }
+}
+
+/* After the first page change, the transition does the animating */
+html[data-navigated] .enter > *,
+html[data-navigated] .home-card,
+html[data-navigated] .home-bg {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 /* ───────── Motion ───────── */
 
 .enter > * {

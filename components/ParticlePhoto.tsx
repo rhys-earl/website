@@ -209,8 +209,18 @@ export default function ParticlePhoto({ src, alt }: Props) {
       if (e.pointerType !== "mouse") setTimeout(clearPointer, 250);
     };
 
+    // The drift-in plays on the first visit only; coming back to the home page
+    // in the same browser session, the photo just fades in.
+    let firstVisit = true;
+    try {
+      firstVisit = !sessionStorage.getItem("dots-seen");
+    } catch {}
+
     const onLoad = () => {
-      build(!reduced);
+      build(!reduced && firstVisit);
+      try {
+        sessionStorage.setItem("dots-seen", "1");
+      } catch {}
       wake();
     };
     img.addEventListener("load", onLoad, { once: true });

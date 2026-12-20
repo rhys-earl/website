@@ -4,6 +4,7 @@ import "./globals.css";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageTransition from "@/components/PageTransition";
 
 // Fonts are stored in app/fonts (SIL Open Font License) so builds never
 // depend on downloading them from Google.
@@ -55,7 +56,9 @@ export default function RootLayout({
             Skip to content
           </a>
           <Navbar />
-          <main id="main">{children}</main>
+          <main id="main">
+            <PageTransition>{children}</PageTransition>
+          </main>
           <Footer />
         </Providers>
       </body>

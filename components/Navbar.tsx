@@ -11,13 +11,22 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+// Page order, left to right. Moving right in the menu slides content left, and back.
+const order = ["/", ...navLinks.map((l) => l.href)];
+
 export default function Navbar() {
   const pathname = usePathname();
+  const here = order.indexOf(pathname);
+  const direction = (href: string) => {
+    const there = order.indexOf(href);
+    if (here < 0 || there === here) return undefined;
+    return [there > here ? "nav-forward" : "nav-back"];
+  };
 
   return (
     <header className="nav-wrap col">
       <nav className="nav" aria-label="Main">
-        <Link href="/" className="avatar" aria-label={`${profile.name}, home`}>
+        <Link href="/" className="avatar" aria-label={`${profile.name}, home`} transitionTypes={direction("/")}>
           {profile.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={profile.photo} alt="" />
@@ -32,6 +41,7 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               className="nav-link"
+              transitionTypes={direction(link.href)}
               aria-current={pathname === link.href ? "page" : undefined}
             >
               {link.label}
