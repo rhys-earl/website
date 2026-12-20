@@ -13,7 +13,7 @@ export const profile = {
   previously: "Imperial College London",
   location: "Singapore",
   // Path to a photo in /public (for example "/rhys.jpg"). Empty shows initials.
-  photo: "",
+  photo: "/profile.jpg",
 };
 
 // TODO: check the second address: Imperial addresses usually end in @imperial.ac.uk, not @imperial.ic.ac.uk.
