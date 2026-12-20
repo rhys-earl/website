@@ -553,12 +553,19 @@ a.item:hover .arrow {
   animation: none;
 }
 
-::view-transition-old(root),
-::view-transition-new(root),
-::view-transition-old(home-bg),
+/* "both" holds each fade at its end state, so the photo can't pop back
+   for a frame if another part of the transition finishes a little later. */
+::view-transition-old(root) {
+  animation: 380ms ease both vt-fade reverse;
+}
+::view-transition-new(root) {
+  animation: 380ms ease both vt-fade;
+}
+::view-transition-old(home-bg) {
+  animation: 320ms ease both vt-fade reverse;
+}
 ::view-transition-new(home-bg) {
-  animation-duration: 420ms;
-  animation-timing-function: ease;
+  animation: 380ms ease both vt-fade;
 }
 
 /* Other links: old content fades out quickly, new content fades and rises */
