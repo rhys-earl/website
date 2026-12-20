@@ -24,9 +24,9 @@ export default function Home() {
             <Link className="tlink" href="/about">
               more about me
             </Link>
-            , browse my{" "}
-            <Link className="tlink" href="/lists">
-              lists
+            , see my{" "}
+            <Link className="tlink" href="/projects">
+              projects
             </Link>
             , or{" "}
             <Link className="tlink" href="/contact">

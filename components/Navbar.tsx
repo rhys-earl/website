@@ -7,7 +7,7 @@ import { profile } from "@/lib/content";
 
 const navLinks = [
   { href: "/about", label: "About" },
-  { href: "/lists", label: "Lists" },
+  { href: "/projects", label: "Projects" },
   { href: "/contact", label: "Contact" },
 ];
 

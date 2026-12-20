@@ -400,38 +400,7 @@ body:has(.home-bg) .site-footer {
   font-size: 0.88rem;
 }
 
-/* ───────── Lists ───────── */
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-.chip {
-  min-height: 40px;
-  padding: 0 1rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: color 0.2s, background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
-}
-.chip:hover {
-  color: var(--ink);
-  border-color: var(--muted);
-}
-.chip:active {
-  transform: scale(0.96);
-}
-.chip[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
+/* ───────── Projects ───────── */
 
 .list-group + .list-group {
   margin-top: 3rem;
@@ -476,6 +445,9 @@ a.item:active {
 }
 a.item:hover .arrow {
   transform: translate(2px, -2px);
+}
+.item .item-tags {
+  margin-top: 0.6rem;
 }
 .item p {
   color: var(--muted);

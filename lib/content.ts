@@ -26,13 +26,12 @@ export const links = {
   orcid: "https://orcid.org/0009-0009-7362-9161",
 };
 
-// TODO: Add your real feed (Substack: https://[name].substack.com/feed).
-// While this is empty, the Writing list is hidden.
-export const rssUrl = "";
+// Projects page. Each project can optionally have:
+//   tags: short labels shown under the summary, e.g. ["Singapore", "2026 – present"]
+//   href: a link (paper, code or project page); the whole card then links there
+export type Project = { title: string; summary: string; tags?: string[]; href?: string };
 
-export type ResearchArea = { title: string; summary: string };
-
-export const researchAreas: ResearchArea[] = [
+export const projects: Project[] = [
   {
     title: "Antibody decay",
     summary:
@@ -59,6 +58,7 @@ export type Publication = {
   url?: string;
 };
 
+// Shown under Projects once there are real entries.
 // TODO: Replace with real publications. Placeholder entries are hidden on the site.
 export const publications: Publication[] = [
   {
@@ -108,12 +108,3 @@ export const experiences: Experience[] = [
     description: "Worked on [project placeholder].",
   },
 ];
-
-// Extra lists for the Lists page. Each list only appears once it has items.
-export type ListItem = { title: string; note?: string; href?: string };
-
-// Books or papers you'd recommend, e.g. { title: "Spillover", note: "David Quammen" }
-export const reading: ListItem[] = [];
-
-// Software you use, e.g. { title: "R", note: "Statistics and modelling", href: "https://www.r-project.org" }
-export const tools: ListItem[] = [];

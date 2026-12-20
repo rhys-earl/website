@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { experiences, isPlaceholder, links, profile, researchAreas } from "@/lib/content";
+import { experiences, isPlaceholder, links, profile, projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -56,7 +56,7 @@ export default function AboutPage() {
             <h3>{e.org}</h3>
             {!isPlaceholder(e.description) && <p>{e.description}</p>}
             <p className="mono">
-              {e.title} · {e.dateRange}
+              {e.title} Â· {e.dateRange}
             </p>
           </div>
         </div>
@@ -64,7 +64,7 @@ export default function AboutPage() {
 
       <h2 className="section-title">Research interests</h2>
       <div className="tags">
-        {researchAreas.map((a) => (
+        {projects.map((a) => (
           <span key={a.title} className="tag">
             {a.title}
           </span>

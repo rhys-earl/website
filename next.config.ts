@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
   // Old page addresses from the previous site layout.
   async redirects() {
     return [
-      { source: "/research", destination: "/lists", permanent: true },
-      { source: "/blog", destination: "/lists", permanent: true },
+      { source: "/lists", destination: "/projects", permanent: true },
+      { source: "/research", destination: "/projects", permanent: true },
+      { source: "/blog", destination: "/projects", permanent: true },
       { source: "/experience", destination: "/about", permanent: true },
     ];
   },
